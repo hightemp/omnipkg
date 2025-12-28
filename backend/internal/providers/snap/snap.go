@@ -51,7 +51,16 @@ func (p *Provider) Get(ctx context.Context, ref string) (model.Package, error) {
 	ctx, cancel := context.WithTimeout(ctx, 12*time.Second)
 	defer cancel()
 
-	res, err := p.c.Find(ctx, snapd.FindOptions{Name: name})
+	res, err := p.c.Find(ctx, snapd.FindOptions{Name: name, Scope: "wide"})
+	if err != nil {
+		res, err = p.c.Find(ctx, snapd.FindOptions{Name: name})
+	}
+	if err == nil && len(res) == 0 {
+		res, err = p.c.Find(ctx, snapd.FindOptions{Q: name, Scope: "wide"})
+		if err != nil {
+			res, err = p.c.Find(ctx, snapd.FindOptions{Q: name})
+		}
+	}
 	if err != nil {
 		return model.Package{}, err
 	}

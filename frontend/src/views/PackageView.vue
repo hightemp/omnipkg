@@ -5,7 +5,7 @@ import { actionInstall, actionRemove, actionUpdate } from '../lib/api'
 import { usePackageStore } from '../stores/package'
 import { useJobsStore } from '../stores/jobs'
 
-const props = defineProps<{ source: Source; ref: string }>()
+const props = defineProps<{ source: Source; pkgRef: string }>()
 
 const pkgStore = usePackageStore()
 const jobs = useJobsStore()
@@ -15,7 +15,7 @@ const actionErr = ref<string | null>(null)
 
 onMounted(async () => {
   jobs.startSse()
-  pkg.value = await pkgStore.fetch(props.source, props.ref)
+  pkg.value = await pkgStore.fetch(props.source, props.pkgRef)
 })
 
 const canInstall = computed(() => pkg.value && !pkg.value.installed)
@@ -24,7 +24,7 @@ const canRemove = computed(() => pkg.value && pkg.value.installed)
 async function install() {
   actionErr.value = null
   try {
-    await actionInstall({ source: props.source, ref: props.ref, options: {} })
+    await actionInstall({ source: props.source, ref: props.pkgRef, options: {} })
   } catch (e: any) {
     actionErr.value = e?.message ?? String(e)
   }
@@ -32,7 +32,7 @@ async function install() {
 async function remove() {
   actionErr.value = null
   try {
-    await actionRemove({ source: props.source, ref: props.ref, options: {} })
+    await actionRemove({ source: props.source, ref: props.pkgRef, options: {} })
   } catch (e: any) {
     actionErr.value = e?.message ?? String(e)
   }
@@ -40,7 +40,7 @@ async function remove() {
 async function update() {
   actionErr.value = null
   try {
-    await actionUpdate({ source: props.source, ref: props.ref, options: {} })
+    await actionUpdate({ source: props.source, ref: props.pkgRef, options: {} })
   } catch (e: any) {
     actionErr.value = e?.message ?? String(e)
   }
@@ -82,4 +82,3 @@ async function update() {
     </details>
   </div>
 </template>
-

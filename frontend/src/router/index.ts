@@ -16,8 +16,15 @@ export const router = createRouter({
     { path: '/installed', name: 'installed', component: InstalledView },
     { path: '/catalog', name: 'catalog', component: CatalogView },
     { path: '/jobs', name: 'jobs', component: JobsView },
-    { path: '/sources', name: 'sources', component: SourcesView }
-    ,{ path: '/package/:source/:ref', name: 'package', component: PackageView, props: true }
+    { path: '/sources', name: 'sources', component: SourcesView },
+    {
+      path: '/package/:source/:ref',
+      name: 'package',
+      component: PackageView,
+      props: (route) => ({
+        source: route.params.source,
+        pkgRef: route.params.ref
+      })
+    }
   ]
 })
-
