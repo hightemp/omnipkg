@@ -14,8 +14,12 @@ export const useSourcesStore = defineStore('sources', {
     flatpakNeedsRemotes: (state) => {
       const flatpak = state.sources.find((s) => s.source === 'flatpak')
       const details = flatpak?.details as Record<string, unknown> | undefined
+      const remotesCount = details?.remotesCount
+      if (typeof remotesCount === 'number') {
+        return remotesCount === 0
+      }
       const err = details?.error
-      return flatpak != null && !flatpak.available && typeof err === 'string' && err.includes('no flatpak remotes')
+      return flatpak != null && typeof err === 'string' && err.includes('no flatpak remotes')
     }
   },
   actions: {

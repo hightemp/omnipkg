@@ -31,7 +31,10 @@ func (p *Provider) Search(ctx context.Context, query string, opts providers.Sear
 
 	res, err := p.c.Find(ctx, snapd.FindOptions{Q: q, Scope: "wide"})
 	if err != nil {
-		return nil, err
+		res, err = p.c.Find(ctx, snapd.FindOptions{Q: q})
+		if err != nil {
+			return nil, err
+		}
 	}
 	items := make([]model.Package, 0, len(res))
 	for _, it := range res {
@@ -100,11 +103,32 @@ func (p *Provider) ListAll(ctx context.Context, opts providers.ListOptions) (mod
 
 	res, err := p.c.Find(ctx, fo)
 	if err != nil {
+		fo.Scope = ""
+		res, err = p.c.Find(ctx, fo)
+	}
+	if err != nil && prefix != "" {
+		fo.Name = ""
+		if fo.Q == "" {
+			fo.Q = prefix
+		}
+		res, err = p.c.Find(ctx, fo)
+	}
+	if err != nil {
 		return model.Page{}, err
 	}
 	items := make([]model.Package, 0, len(res))
 	for _, it := range res {
 		items = append(items, toPackage(it))
+	}
+	if prefix != "" {
+		prefixLower := strings.ToLower(prefix)
+		filtered := items[:0]
+		for _, it := range items {
+			if strings.HasPrefix(strings.ToLower(it.Name), prefixLower) {
+				filtered = append(filtered, it)
+			}
+		}
+		items = filtered
 	}
 	// snapd doesn't provide deterministic paging for find; do client-side.
 	sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })

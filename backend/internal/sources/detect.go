@@ -66,7 +66,6 @@ func detectFlatpak(ctx context.Context) SourceStatus {
 	}
 	out, err := exec.CommandContext(ctx, bin, "remotes", "--columns=name").CombinedOutput()
 	if err != nil {
-		st.Available = false
 		st.Details["error"] = "flatpak remotes failed"
 		if msg := strings.TrimSpace(string(out)); msg != "" {
 			st.Details["cause"] = msg
@@ -78,7 +77,6 @@ func detectFlatpak(ctx context.Context) SourceStatus {
 	st.Details["remotes"] = remotes
 	st.Details["remotesCount"] = len(remotes)
 	if len(remotes) == 0 {
-		st.Available = false
 		st.Details["error"] = "no flatpak remotes configured"
 	}
 	return st

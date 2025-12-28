@@ -43,6 +43,7 @@
 - [x] Providers (read-only, MVP):
   - [x] APT provider: [`apt.Provider`](backend/internal/providers/apt/apt.go:16) (search/get/listInstalled/listAll naive)
   - [x] Snap provider (snapd socket): [`snap.Provider`](backend/internal/providers/snap/snap.go:18) + snapd client: [`snapd.Client`](backend/internal/snapd/client.go:14)
+  - [x] Snap search/catalog fallback without `scope=wide` on errors.
   - [x] Flatpak provider: [`flatpak.Provider`](backend/internal/providers/flatpak/flatpak.go:16) (search/get/listInstalled/listAll)
 
 - [x] Unified API (read-only):
