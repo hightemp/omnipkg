@@ -1,0 +1,36 @@
+import { defineStore } from 'pinia'
+import type { SourceStatus, SourcesResponse } from '../lib/api'
+import { getSources } from '../lib/api'
+
+export const useSourcesStore = defineStore('sources', {
+  state: () => ({
+    loading: false as boolean,
+    version: '' as string,
+    sources: [] as SourceStatus[],
+    error: null as string | null
+  }),
+  getters: {
+    availableSources: (state) => state.sources.filter((s) => s.available).map((s) => s.source),
+    flatpakNeedsRemotes: (state) => {
+      const flatpak = state.sources.find((s) => s.source === 'flatpak')
+      const details = flatpak?.details as Record<string, unknown> | undefined
+      const err = details?.error
+      return flatpak != null && !flatpak.available && typeof err === 'string' && err.includes('no flatpak remotes')
+    }
+  },
+  actions: {
+    async refresh() {
+      this.loading = true
+      this.error = null
+      try {
+        const resp: SourcesResponse = await getSources()
+        this.version = resp.version
+        this.sources = resp.sources
+      } catch (e: any) {
+        this.error = e?.message ?? String(e)
+      } finally {
+        this.loading = false
+      }
+    }
+  }
+})
