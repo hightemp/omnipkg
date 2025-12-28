@@ -61,6 +61,7 @@
   - [x] SSE client: [`connectEvents()`](frontend/src/lib/sse.ts:10)
   - [x] Actions UI (Install/Remove/Update): [`PackageView`](frontend/src/views/PackageView.vue)
   - [x] Flatpak hardening (remotes detection + UI setup hint)
+  - [x] UI smoke test (puppeteer): Home, Sources, Search (APT/Snap), Catalog (APT/Snap/Flatpak), Package, Installed, Jobs
 
 ## В процессе
 
@@ -68,8 +69,16 @@
   - [x] Добавлен executor: [`actions.Executor`](backend/internal/actions/executor.go:16)
   - [x] Executor подключен к API: [`handleAction()`](backend/internal/api/jobs_handlers.go:62)
   - [-] `omnipkg-helper` реализован (CLI для apt/flatpak/snap): [`cmd/omnipkg-helper`](backend/cmd/omnipkg-helper/main.go:1)
-  - [ ] Polkit policy/desktop integration для `pkexec`.
+  - [x] Polkit policy/desktop integration для `pkexec`.
   - [ ] Миграция snap actions на snapd `/v2/snaps` + polling изменений (вместо CLI).
+  - [x] E2E actions smoke:
+    - [x] Install apt/vim через UI → success.
+    - [x] Remove apt/vim через UI → success.
+    - [x] Update apt/vim через UI → success.
+    - [x] Install snap/hello-world через UI → success.
+    - [x] Remove snap/hello-world через UI → success.
+    - [-] Update snap/hello-world через UI → failed (snap not installed).
+    - [-] Flatpak org.gnome.Calculator → детали 404 (flathub summary fetch failed, нет сети).
 
 - [-] UI wiring и UX:
   - [x] Install/Remove/Update подключены к API в `PackageView`.

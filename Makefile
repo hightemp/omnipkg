@@ -1,4 +1,4 @@
-.PHONY: dev-backend dev-frontend build-backend build-helper build-frontend build test
+.PHONY: dev-backend dev-frontend build-backend build-helper build-frontend build test install-helper install-polkit install-privileged
 
 OMNIPKGD_ADDR ?= 127.0.0.1:9761
 
@@ -22,3 +22,11 @@ build: build-backend build-helper build-frontend
 test:
 	cd backend && go test ./...
 	cd frontend && npm run typecheck
+
+install-helper: build-helper
+	sudo install -m 0755 dist/omnipkg-helper /usr/local/bin/omnipkg-helper
+
+install-polkit:
+	sudo install -m 0644 packaging/polkit/com.omnipkg.helper.policy /usr/share/polkit-1/actions/com.omnipkg.helper.policy
+
+install-privileged: install-helper install-polkit
