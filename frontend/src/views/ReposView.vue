@@ -167,70 +167,75 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Repositories</h1>
+  <div class="page-card">
+    <h1>Repositories</h1>
 
-  <section style="margin-bottom: 24px">
-    <h2>APT</h2>
-    <p>Edit <code>{{ aptPath || '/etc/apt/sources.list' }}</code> and run <code>sudo apt-get update</code> afterward.</p>
-    <div style="display:flex; gap: 8px; margin-bottom: 8px">
-      <button @click="loadApt" :disabled="aptLoading">Reload</button>
-      <button @click="saveApt" :disabled="aptLoading">Save</button>
-      <RouterLink to="/jobs">Jobs</RouterLink>
-    </div>
-    <p v-if="aptError" style="color:#b00020">{{ aptError }}</p>
-    <p v-if="aptJobId" style="color:#2a7">Job queued: <code>{{ aptJobId }}</code></p>
-    <textarea v-model="aptSources" rows="10" style="width: 100%; font-family: monospace"></textarea>
-  </section>
+    <section class="section-card mb-4">
+      <h2>APT</h2>
+      <p class="text-muted">Edit <code>{{ aptPath || '/etc/apt/sources.list' }}</code> and run <code>sudo apt-get update</code> afterward.</p>
+      <div class="d-flex gap-2 flex-wrap mb-2">
+        <button class="btn btn-outline-primary" @click="loadApt" :disabled="aptLoading">Reload</button>
+        <button class="btn btn-primary" @click="saveApt" :disabled="aptLoading">Save</button>
+        <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
+      </div>
+      <p v-if="aptError" class="text-danger">{{ aptError }}</p>
+      <p v-if="aptJobId" class="text-success">Job queued: <code>{{ aptJobId }}</code></p>
+      <textarea v-model="aptSources" rows="10" class="w-100"></textarea>
+    </section>
 
-  <section style="margin-bottom: 24px">
-    <h2>Flatpak remotes</h2>
-    <div style="display:flex; gap: 8px; align-items:center; margin-bottom: 8px">
-      <button @click="loadFlatpak" :disabled="flatpakLoading">Reload</button>
-      <label><input type="checkbox" v-model="flatpakSystem" /> system remotes</label>
-      <RouterLink to="/jobs">Jobs</RouterLink>
-    </div>
-    <p v-if="flatpakError" style="color:#b00020">{{ flatpakError }}</p>
-    <p v-if="flatpakJobId" style="color:#2a7">Job queued: <code>{{ flatpakJobId }}</code></p>
+    <section class="section-card mb-4">
+      <h2>Flatpak remotes</h2>
+      <div class="d-flex gap-2 flex-wrap align-items-center mb-2">
+        <button class="btn btn-outline-primary" @click="loadFlatpak" :disabled="flatpakLoading">Reload</button>
+        <label class="d-flex align-items-center gap-2">
+          <input type="checkbox" v-model="flatpakSystem" />
+          system remotes
+        </label>
+        <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
+      </div>
+      <p v-if="flatpakError" class="text-danger">{{ flatpakError }}</p>
+      <p v-if="flatpakJobId" class="text-success">Job queued: <code>{{ flatpakJobId }}</code></p>
 
-    <div style="display:flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px">
-      <input v-model="flatpakName" placeholder="remote name" />
-      <input v-model="flatpakUrl" placeholder="remote url" style="min-width: 320px" />
-      <button @click="addRemote" :disabled="flatpakLoading">Add remote</button>
-    </div>
+      <div class="d-flex gap-2 flex-wrap mb-3">
+        <input v-model="flatpakName" class="form-control" placeholder="remote name" />
+        <input v-model="flatpakUrl" class="form-control" placeholder="remote url" />
+        <button class="btn btn-primary" @click="addRemote" :disabled="flatpakLoading">Add remote</button>
+      </div>
 
-    <table style="border-collapse: collapse; width: 100%">
-      <thead>
-        <tr>
-          <th style="text-align:left; padding:6px 10px; border-bottom:1px solid #ddd">name</th>
-          <th style="text-align:left; padding:6px 10px; border-bottom:1px solid #ddd">url</th>
-          <th style="text-align:left; padding:6px 10px; border-bottom:1px solid #ddd">actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="r in flatpakRemotes" :key="r.name">
-          <td style="padding:6px 10px; border-bottom:1px solid #eee"><code>{{ r.name }}</code></td>
-          <td style="padding:6px 10px; border-bottom:1px solid #eee">
-            <input v-model="r.url" style="width: 100%" />
-          </td>
-          <td style="padding:6px 10px; border-bottom:1px solid #eee">
-            <button @click="updateRemote(r)" :disabled="flatpakLoading">Update</button>
-            <button @click="removeRemote(r)" :disabled="flatpakLoading">Remove</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>name</th>
+            <th>url</th>
+            <th>actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in flatpakRemotes" :key="r.name">
+            <td><code>{{ r.name }}</code></td>
+            <td>
+              <input v-model="r.url" class="form-control" />
+            </td>
+            <td class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-outline-primary btn-sm" @click="updateRemote(r)" :disabled="flatpakLoading">Update</button>
+              <button class="btn btn-outline-danger btn-sm" @click="removeRemote(r)" :disabled="flatpakLoading">Remove</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <section>
-    <h2>Snap store proxy</h2>
-    <p>Snap uses a centralized store; set a proxy store URL if your environment requires it.</p>
-    <div style="display:flex; gap: 8px; flex-wrap: wrap; align-items:center">
-      <input v-model="snapProxyStore" placeholder="https://proxy.example.com" style="min-width: 320px" />
-      <button @click="saveSnapProxy" :disabled="snapLoading">Set proxy</button>
-      <button @click="clearSnap" :disabled="snapLoading">Clear proxy</button>
-      <RouterLink to="/jobs">Jobs</RouterLink>
-    </div>
-    <p v-if="snapError" style="color:#b00020">{{ snapError }}</p>
-    <p v-if="snapJobId" style="color:#2a7">Job queued: <code>{{ snapJobId }}</code></p>
-  </section>
+    <section class="section-card">
+      <h2>Snap store proxy</h2>
+      <p class="text-muted">Snap uses a centralized store; set a proxy store URL if your environment requires it.</p>
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        <input v-model="snapProxyStore" class="form-control" placeholder="https://proxy.example.com" />
+        <button class="btn btn-primary" @click="saveSnapProxy" :disabled="snapLoading">Set proxy</button>
+        <button class="btn btn-outline-secondary" @click="clearSnap" :disabled="snapLoading">Clear proxy</button>
+        <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
+      </div>
+      <p v-if="snapError" class="text-danger mt-2">{{ snapError }}</p>
+      <p v-if="snapJobId" class="text-success mt-2">Job queued: <code>{{ snapJobId }}</code></p>
+    </section>
+  </div>
 </template>

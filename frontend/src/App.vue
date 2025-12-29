@@ -1,21 +1,25 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif">
-    <header style="display:flex; gap:12px; align-items:center; padding:12px 16px; border-bottom: 1px solid #ddd">
-      <strong>omnipkg</strong>
-      <nav style="display:flex; gap:12px">
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/search">Search</RouterLink>
-        <RouterLink to="/installed">Installed</RouterLink>
-        <RouterLink to="/catalog">Catalog</RouterLink>
-        <RouterLink to="/jobs">Jobs</RouterLink>
-        <RouterLink to="/sources">Sources</RouterLink>
-        <RouterLink to="/repos">Repositories</RouterLink>
+  <div class="app-shell">
+    <header class="app-navbar">
+      <nav class="container-xxl d-flex align-items-center gap-3 py-3">
+        <span class="brand-chip">omnipkg</span>
+        <div class="d-flex flex-wrap gap-3">
+          <RouterLink to="/">Home</RouterLink>
+          <RouterLink to="/search">Search</RouterLink>
+          <RouterLink to="/installed">Installed</RouterLink>
+          <RouterLink to="/catalog">Catalog</RouterLink>
+          <RouterLink to="/jobs">Jobs</RouterLink>
+          <RouterLink to="/sources">Sources</RouterLink>
+          <RouterLink to="/repos">Repositories</RouterLink>
+        </div>
       </nav>
     </header>
-    <main style="padding: 16px">
-      <RouterView />
+    <main class="container-xxl content-wrap">
+      <transition name="page-transition" mode="out-in">
+        <RouterView />
+      </transition>
     </main>
   </div>
 </template>

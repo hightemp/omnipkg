@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+  --ink-900: #1c1b1a;
+  --ink-700: #3f3a36;
+  --ink-500: #6b615b;
+  --surface-1: #f7f4ef;
+  --surface-2: #ffffff;
+  --accent-1: #e56b4f;
+  --accent-2: #2c8c99;
+  --accent-3: #f0c24b;
+  --border-soft: rgba(28, 27, 26, 0.08);
+  --shadow-soft: 0 8px 24px rgba(28, 27, 26, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Serif 4", "Times New Roman", serif;
+  color: var(--ink-900);
+  background: radial-gradient(circle at top left, #fff3e2 0%, #f8f4ee 45%, #eef7f9 100%);
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", "Arial", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-navbar {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-chip {
+  font-family: "Space Grotesk", "Arial", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #ffe4c4, #f4f7ff);
+  box-shadow: var(--shadow-soft);
+}
+
+.content-wrap {
+  padding: 32px 0 48px;
+}
+
+.page-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+}
+
+.section-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+button,
+.btn {
+  border-radius: 999px;
+}
+
+input,
+textarea,
+select {
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  padding: 8px 12px;
+}
+
+table {
+  width: 100%;
+}
+
+.table thead th {
+  background: #faf8f5;
+}
+
+.page-transition-enter-active,
+.page-transition-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-transition-enter-from,
+.page-transition-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
