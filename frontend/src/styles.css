@@ -80,6 +80,163 @@ h4 {
   box-shadow: var(--shadow-soft);
 }
 
+.sticky-filters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.list-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 24px rgba(28, 27, 26, 0.06);
+}
+
+.source-pill {
+  font-family: "Space Grotesk", "Arial", sans-serif;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 27, 26, 0.16);
+  background: #fff;
+}
+
+.status-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 140, 90, 0.35);
+  color: #186a4b;
+  background: rgba(20, 140, 90, 0.08);
+}
+
+.status-pill.queued {
+  border-color: rgba(176, 110, 16, 0.35);
+  color: #8b5a10;
+  background: rgba(176, 110, 16, 0.08);
+}
+
+.status-pill.running {
+  border-color: rgba(44, 140, 153, 0.35);
+  color: #246b74;
+  background: rgba(44, 140, 153, 0.08);
+}
+
+.status-pill.failed {
+  border-color: rgba(168, 49, 49, 0.35);
+  color: #9a2f2f;
+  background: rgba(168, 49, 49, 0.08);
+}
+
+.status-pill.canceled {
+  border-color: rgba(102, 102, 102, 0.35);
+  color: #5a5a5a;
+  background: rgba(102, 102, 102, 0.08);
+}
+
+.empty-state {
+  border: 1px dashed var(--border-soft);
+  border-radius: 16px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+}
+
+.log-tail {
+  background: #f6f2ed;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+}
+
+.title-lg {
+  font-size: 22px;
+}
+
+.job-card {
+  border-left: 4px solid rgba(44, 140, 153, 0.35);
+}
+
+.job-card.success {
+  border-left-color: rgba(20, 140, 90, 0.5);
+}
+
+.job-card.failed {
+  border-left-color: rgba(168, 49, 49, 0.6);
+}
+
+.job-card.canceled {
+  border-left-color: rgba(102, 102, 102, 0.6);
+}
+
+.tab-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #efe9e2;
+  border-radius: 12px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-line {
+  height: 12px;
+  margin: 8px 0;
+}
+
+.skeleton-line.w-45 {
+  width: 45%;
+}
+
+.skeleton-line.w-60 {
+  width: 60%;
+}
+
+.skeleton-line.w-65 {
+  width: 65%;
+}
+
+.skeleton-line.w-70 {
+  width: 70%;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 button,
 .btn {
   border-radius: 999px;
@@ -91,6 +248,18 @@ select {
   border-radius: 12px;
   border: 1px solid var(--border-soft);
   padding: 8px 12px;
+}
+
+textarea.form-control {
+  min-height: 220px;
+}
+
+.input-narrow {
+  max-width: 120px;
+}
+
+.input-medium {
+  max-width: 240px;
 }
 
 table {

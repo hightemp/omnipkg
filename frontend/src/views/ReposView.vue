@@ -178,23 +178,23 @@ onMounted(() => {
         <button class="btn btn-primary" @click="saveApt" :disabled="aptLoading">Save</button>
         <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
       </div>
-      <p v-if="aptError" class="text-danger">{{ aptError }}</p>
-      <p v-if="aptJobId" class="text-success">Job queued: <code>{{ aptJobId }}</code></p>
-      <textarea v-model="aptSources" rows="10" class="w-100"></textarea>
+      <div v-if="aptError" class="alert alert-danger">{{ aptError }}</div>
+      <div v-if="aptJobId" class="alert alert-success">Job queued: <code>{{ aptJobId }}</code></div>
+      <textarea v-model="aptSources" rows="10" class="form-control w-100"></textarea>
     </section>
 
     <section class="section-card mb-4">
       <h2>Flatpak remotes</h2>
       <div class="d-flex gap-2 flex-wrap align-items-center mb-2">
         <button class="btn btn-outline-primary" @click="loadFlatpak" :disabled="flatpakLoading">Reload</button>
-        <label class="d-flex align-items-center gap-2">
-          <input type="checkbox" v-model="flatpakSystem" />
-          system remotes
+        <label class="form-check d-flex align-items-center gap-2 mb-0">
+          <input class="form-check-input" type="checkbox" v-model="flatpakSystem" />
+          <span class="form-check-label">system remotes</span>
         </label>
         <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
       </div>
-      <p v-if="flatpakError" class="text-danger">{{ flatpakError }}</p>
-      <p v-if="flatpakJobId" class="text-success">Job queued: <code>{{ flatpakJobId }}</code></p>
+      <div v-if="flatpakError" class="alert alert-danger">{{ flatpakError }}</div>
+      <div v-if="flatpakJobId" class="alert alert-success">Job queued: <code>{{ flatpakJobId }}</code></div>
 
       <div class="d-flex gap-2 flex-wrap mb-3">
         <input v-model="flatpakName" class="form-control" placeholder="remote name" />
@@ -202,7 +202,12 @@ onMounted(() => {
         <button class="btn btn-primary" @click="addRemote" :disabled="flatpakLoading">Add remote</button>
       </div>
 
-      <table class="table">
+      <div v-if="!flatpakLoading && flatpakRemotes.length === 0" class="empty-state mb-3">
+        <strong>No Flatpak remotes configured.</strong>
+        <div class="text-muted">Add flathub or another remote to enable Flatpak search.</div>
+      </div>
+
+      <table v-if="flatpakRemotes.length > 0" class="table">
         <thead>
           <tr>
             <th>name</th>
@@ -234,8 +239,8 @@ onMounted(() => {
         <button class="btn btn-outline-secondary" @click="clearSnap" :disabled="snapLoading">Clear proxy</button>
         <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
       </div>
-      <p v-if="snapError" class="text-danger mt-2">{{ snapError }}</p>
-      <p v-if="snapJobId" class="text-success mt-2">Job queued: <code>{{ snapJobId }}</code></p>
+      <div v-if="snapError" class="alert alert-danger mt-2">{{ snapError }}</div>
+      <div v-if="snapJobId" class="alert alert-success mt-2">Job queued: <code>{{ snapJobId }}</code></div>
     </section>
   </div>
 </template>

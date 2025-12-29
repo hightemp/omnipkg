@@ -12,6 +12,8 @@ const jobs = useJobsStore()
 
 const pkg = ref<PackageDTO | null>(null)
 const actionErr = ref<string | null>(null)
+const copied = ref(false)
+const activeTab = ref<'overview' | 'channels' | 'metadata'>('overview')
 
 onMounted(async () => {
   jobs.startSse()
@@ -45,40 +47,148 @@ async function update() {
     actionErr.value = e?.message ?? String(e)
   }
 }
+
+const channelRows = computed(() => {
+  const meta = pkg.value?.metadata as Record<string, any> | undefined
+  const channels = meta?.channels
+  if (!channels || typeof channels !== 'object') return []
+  return Object.entries(channels).map(([name, info]) => ({
+    name,
+    version: info?.version ?? '',
+    size: typeof info?.size === 'number' ? info.size : null,
+    confinement: info?.confinement ?? ''
+  }))
+})
+
+const channelLabel = computed(() => {
+  const meta = pkg.value?.metadata as Record<string, any> | undefined
+  return typeof meta?.channel === 'string' ? meta.channel : ''
+})
+
+const sizeBytes = computed(() => {
+  if (!pkg.value) return null
+  if (typeof pkg.value.sizeDownload === 'number') return pkg.value.sizeDownload
+  const meta = pkg.value.metadata as Record<string, any> | undefined
+  const channels = meta?.channels
+  if (channels && typeof channels === 'object') {
+    const preferredKey = typeof meta?.channel === 'string' ? meta.channel : 'latest/stable'
+    const preferred = channels[preferredKey]
+    if (preferred && typeof preferred.size === 'number') return preferred.size
+  }
+  return null
+})
+
+const sizeLabel = computed(() => (sizeBytes.value ? formatBytes(sizeBytes.value) : ''))
+
+function formatBytes(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`
+  const units = ['KB', 'MB', 'GB', 'TB']
+  let value = bytes / 1024
+  let idx = 0
+  while (value >= 1024 && idx < units.length - 1) {
+    value /= 1024
+    idx += 1
+  }
+  return `${value.toFixed(1)} ${units[idx]}`
+}
+
+async function copyRef() {
+  try {
+    await navigator.clipboard.writeText(props.pkgRef)
+    copied.value = true
+    setTimeout(() => {
+      copied.value = false
+    }, 1500)
+  } catch {
+    copied.value = false
+  }
+}
 </script>
 
 <template>
-  <h1>Package</h1>
-  <p v-if="pkgStore.loading">Loading…</p>
-  <p v-if="pkgStore.error" style="color:#b00020">{{ pkgStore.error }}</p>
-
-  <div v-if="pkg" style="display:flex; flex-direction: column; gap: 10px">
-    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-      <strong style="font-size: 20px">{{ pkg.name }}</strong>
-      <span style="font-size: 12px; padding:2px 6px; border: 1px solid #ccc; border-radius: 999px">{{ pkg.source }}</span>
-      <span v-if="pkg.installed" style="font-size: 12px; padding:2px 6px; border: 1px solid #3a7; border-radius: 999px">installed</span>
+  <div class="page-card">
+    <h1>Package</h1>
+    <div v-if="pkgStore.loading && !pkg" class="d-flex flex-column gap-2">
+      <div class="list-card skeleton">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line w-65"></div>
+      </div>
+    </div>
+    <div v-if="pkgStore.error" class="alert alert-danger d-flex justify-content-between align-items-center">
+      <span>{{ pkgStore.error }}</span>
     </div>
 
-    <div style="color:#444">{{ pkg.summary }}</div>
-    <pre style="white-space: pre-wrap; background:#f6f6f6; padding: 12px">{{ pkg.description }}</pre>
+    <div v-if="pkg" class="d-flex flex-column gap-3">
+      <div class="d-flex gap-2 align-items-center flex-wrap">
+        <strong class="title-lg">{{ pkg.name }}</strong>
+        <span class="source-pill">{{ pkg.source }}</span>
+        <span v-if="pkg.installed" class="status-pill">installed</span>
+        <button class="btn btn-outline-secondary btn-sm" @click="copyRef">Copy ref</button>
+        <span v-if="copied" class="text-success small">Copied.</span>
+      </div>
 
-    <div style="display:flex; gap: 12px; flex-wrap: wrap">
-      <div>Available: <code>{{ pkg.versionAvailable ?? '' }}</code></div>
-      <div>Installed: <code>{{ pkg.versionInstalled ?? '' }}</code></div>
-      <div v-if="pkg.homepage">Homepage: <a :href="pkg.homepage" target="_blank" rel="noreferrer">{{ pkg.homepage }}</a></div>
-      <div v-if="pkg.publisher">Publisher: <code>{{ pkg.publisher }}</code></div>
+      <div class="text-muted">{{ pkg.summary }}</div>
+
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <button class="nav-link" :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">Overview</button>
+        </li>
+        <li class="nav-item" v-if="channelRows.length > 0">
+          <button class="nav-link" :class="{ active: activeTab === 'channels' }" @click="activeTab = 'channels'">Channels</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" :class="{ active: activeTab === 'metadata' }" @click="activeTab = 'metadata'">Metadata</button>
+        </li>
+      </ul>
+
+      <div class="tab-card" v-if="activeTab === 'overview'">
+        <div class="meta-grid mb-3">
+          <div>Available: <code>{{ pkg.versionAvailable ?? '' }}</code></div>
+          <div>Installed: <code>{{ pkg.versionInstalled ?? '' }}</code></div>
+          <div v-if="sizeLabel">Size: <code>{{ sizeLabel }}</code></div>
+          <div v-if="channelLabel">Channel: <code>{{ channelLabel }}</code></div>
+          <div v-if="pkg.publisher">Publisher: <code>{{ pkg.publisher }}</code></div>
+          <div v-if="pkg.homepage">
+            Homepage:
+            <a :href="pkg.homepage" target="_blank" rel="noreferrer">{{ pkg.homepage }}</a>
+          </div>
+        </div>
+        <pre class="log-tail pre-wrap">{{ pkg.description }}</pre>
+      </div>
+
+      <div class="tab-card" v-if="activeTab === 'channels'">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>channel</th>
+              <th>version</th>
+              <th>size</th>
+              <th>confinement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="c in channelRows" :key="c.name">
+              <td><code>{{ c.name }}</code></td>
+              <td><code>{{ c.version }}</code></td>
+              <td><code>{{ c.size ? formatBytes(c.size) : '' }}</code></td>
+              <td><code>{{ c.confinement }}</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-if="channelRows.length === 0" class="text-muted">No channels available for this source.</div>
+      </div>
+
+      <div class="tab-card" v-if="activeTab === 'metadata'">
+        <pre class="log-tail">{{ JSON.stringify(pkg.metadata, null, 2) }}</pre>
+      </div>
+
+      <div class="d-flex gap-2 flex-wrap">
+        <button v-if="canInstall" class="btn btn-primary" @click="install">Install</button>
+        <button v-if="canRemove" class="btn btn-outline-danger" @click="remove">Remove</button>
+        <button v-if="pkg" class="btn btn-outline-primary" @click="update">Update</button>
+        <RouterLink class="btn btn-light" to="/jobs">Jobs</RouterLink>
+      </div>
+      <div v-if="actionErr" class="alert alert-danger">{{ actionErr }}</div>
     </div>
-
-    <div style="display:flex; gap: 10px; flex-wrap: wrap">
-      <button v-if="canInstall" @click="install">Install</button>
-      <button v-if="canRemove" @click="remove">Remove</button>
-      <button v-if="pkg" @click="update">Update</button>
-    </div>
-    <p v-if="actionErr" style="color:#b00020">{{ actionErr }}</p>
-
-    <details>
-      <summary>Metadata</summary>
-      <pre style="background:#f6f6f6; padding: 12px; overflow:auto">{{ JSON.stringify(pkg.metadata, null, 2) }}</pre>
-    </details>
   </div>
 </template>

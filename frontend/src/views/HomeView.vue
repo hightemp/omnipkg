@@ -16,14 +16,20 @@ onMounted(async () => {
 </script>
 
 <template>
-  <h1>Home</h1>
-  <p>Backend health: <code>{{ health }}</code></p>
-  <p v-if="error" style="color: #b00020">{{ error }}</p>
-  <p style="color:#666">
-    Основные экраны:
-    <RouterLink to="/search">Search</RouterLink>,
-    <RouterLink to="/installed">Installed</RouterLink>,
-    <RouterLink to="/catalog">Catalog</RouterLink>,
-    <RouterLink to="/jobs">Jobs</RouterLink>.
-  </p>
+  <div class="page-card">
+    <h1>Home</h1>
+    <p>Backend health: <code>{{ health }}</code></p>
+    <div v-if="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="section-card">
+      <div class="text-muted mb-2">Основные экраны:</div>
+      <div class="d-flex flex-wrap gap-2">
+        <RouterLink class="btn btn-outline-primary" to="/search">Search</RouterLink>
+        <RouterLink class="btn btn-outline-primary" to="/installed">Installed</RouterLink>
+        <RouterLink class="btn btn-outline-primary" to="/catalog">Catalog</RouterLink>
+        <RouterLink class="btn btn-outline-primary" to="/jobs">Jobs</RouterLink>
+        <RouterLink class="btn btn-outline-primary" to="/repos">Repositories</RouterLink>
+      </div>
+    </div>
+  </div>
 </template>

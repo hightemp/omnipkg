@@ -11,6 +11,17 @@ export const useSourcesStore = defineStore('sources', {
   }),
   getters: {
     availableSources: (state) => state.sources.filter((s) => s.available).map((s) => s.source),
+    unavailableSources: (state) =>
+      state.sources
+        .filter((s) => !s.available)
+        .map((s) => {
+          const details = s.details as Record<string, unknown> | undefined
+          const err = details?.error
+          return {
+            source: s.source,
+            reason: typeof err === 'string' && err ? err : 'unavailable'
+          }
+        }),
     flatpakNeedsRemotes: (state) => {
       const flatpak = state.sources.find((s) => s.source === 'flatpak')
       const details = flatpak?.details as Record<string, unknown> | undefined

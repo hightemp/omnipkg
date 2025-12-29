@@ -9,7 +9,7 @@ const st = useInstalledStore()
 const sources = useSourcesStore()
 
 const debounced = useDebounceFn(() => {
-  void st.refresh()
+  void st.refresh(true)
 }, 250)
 
 onMounted(() => {
@@ -42,39 +42,77 @@ watch(
     const same = next.length === st.sources.length && next.every((s, i) => st.sources[i] === s)
     if (!same) {
       st.sources = next
-      void st.refresh()
+      void st.refresh(true)
     }
   },
   { immediate: true }
 )
+
+const unavailableSources = computed(() => sources.unavailableSources)
+const hasResults = computed(() => st.items.length > 0)
+const hasQuery = computed(() => st.q.trim().length > 0)
 </script>
 
 <template>
-  <h1>Installed</h1>
-  <div style="display:flex; gap: 12px; align-items:center; flex-wrap: wrap">
-    <input v-model="st.q" placeholder="Filter..." style="min-width: 320px; padding: 8px" />
-    <label v-if="displaySources.includes('apt')"><input type="checkbox" value="apt" v-model="st.sources" /> APT</label>
-    <label v-if="displaySources.includes('snap')"><input type="checkbox" value="snap" v-model="st.sources" /> Snap</label>
-    <label v-if="displaySources.includes('flatpak')"><input type="checkbox" value="flatpak" v-model="st.sources" /> Flatpak</label>
-    <button @click="st.refresh">Refresh</button>
-  </div>
-  <p v-if="flatpakNeedsSetup" style="color:#b00020">
-    Flatpak disabled: no remotes configured. Run
-    <code>flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo</code>.
-  </p>
-
-  <p v-if="st.loading">Loading…</p>
-  <p v-if="st.error" style="color:#b00020">{{ st.error }}</p>
-
-  <div style="display:flex; flex-direction: column; gap: 8px">
-    <div v-for="p in st.items" :key="p.source + ':' + p.ref" style="border:1px solid #eee; padding: 10px">
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap: wrap">
-        <RouterLink :to="{ name: 'package', params: { source: p.source, ref: p.ref } }">
-          <strong>{{ p.name }}</strong>
-        </RouterLink>
-        <span style="font-size: 12px; padding:2px 6px; border: 1px solid #ccc; border-radius: 999px">{{ p.source }}</span>
-        <span style="color:#666; font-size: 12px">inst: <code>{{ p.versionInstalled ?? '' }}</code></span>
+  <div class="page-card">
+    <h1>Installed</h1>
+    <div class="sticky-filters mb-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <input v-model="st.q" class="form-control flex-grow-1" placeholder="Filter installed packages..." />
+        <label v-if="displaySources.includes('apt')" class="d-flex align-items-center gap-2">
+          <input type="checkbox" value="apt" v-model="st.sources" /> APT
+        </label>
+        <label v-if="displaySources.includes('snap')" class="d-flex align-items-center gap-2">
+          <input type="checkbox" value="snap" v-model="st.sources" /> Snap
+        </label>
+        <label v-if="displaySources.includes('flatpak')" class="d-flex align-items-center gap-2">
+          <input type="checkbox" value="flatpak" v-model="st.sources" /> Flatpak
+        </label>
+        <button class="btn btn-outline-primary" @click="st.refresh(true)" :disabled="st.loading">Refresh</button>
       </div>
+      <div v-if="unavailableSources.length > 0" class="text-muted mt-2">
+        Unavailable:
+        <span v-for="s in unavailableSources" :key="s.source" class="me-2">{{ s.source }} ({{ s.reason }})</span>
+      </div>
+    </div>
+
+    <div v-if="flatpakNeedsSetup" class="alert alert-warning">
+      Flatpak disabled: no remotes configured. Run
+      <code>flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo</code>.
+    </div>
+
+    <div v-if="st.error" class="alert alert-danger d-flex justify-content-between align-items-center">
+      <span>{{ st.error }}</span>
+      <button class="btn btn-outline-light btn-sm" @click="st.refresh(true)">Retry</button>
+    </div>
+    <div v-if="st.error && hasResults" class="alert alert-info">Showing last successful results.</div>
+
+    <div v-if="st.loading && !hasResults" class="d-flex flex-column gap-2">
+      <div v-for="idx in 6" :key="idx" class="list-card skeleton">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line w-60"></div>
+      </div>
+    </div>
+
+    <div v-if="!st.loading && !hasResults" class="empty-state">
+      <strong>{{ hasQuery ? 'No installed packages match your filter.' : 'No installed packages found.' }}</strong>
+      <div class="text-muted">Try enabling more sources or adjust the filter.</div>
+    </div>
+
+    <div v-if="hasResults" class="d-flex flex-column gap-3">
+      <div v-for="p in st.items" :key="p.source + ':' + p.ref" class="list-card">
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <RouterLink :to="{ name: 'package', params: { source: p.source, ref: p.ref } }">
+            <strong>{{ p.name }}</strong>
+          </RouterLink>
+          <span class="source-pill">{{ p.source }}</span>
+          <span class="text-muted small">inst: <code>{{ p.versionInstalled ?? '' }}</code></span>
+        </div>
+        <div v-if="p.summary" class="text-muted mt-1">{{ p.summary }}</div>
+      </div>
+      <button v-if="st.hasMore" class="btn btn-outline-primary align-self-start" @click="st.loadMore" :disabled="st.loading">
+        Load more
+      </button>
     </div>
   </div>
 </template>

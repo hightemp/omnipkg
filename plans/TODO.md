@@ -65,6 +65,7 @@
   - [x] Flatpak hardening (remotes detection + UI setup hint)
   - [x] UI smoke test (puppeteer): Home, Sources, Search (APT/Snap), Catalog (APT/Snap/Flatpak), Package, Installed, Jobs
   - [x] Repositories UI (APT/Flatpak/Snap): [`ReposView`](frontend/src/views/ReposView.vue)
+  - [x] UI polish: единый дизайн, sticky filters, skeletons/empty states, pagination, error banners, Jobs UX, package tabs.
 
 ## В процессе
 
@@ -87,9 +88,9 @@
 
 - [-] UI wiring и UX:
   - [x] Install/Remove/Update подключены к API в `PackageView`.
-  - [ ] Обработка ошибок/стейтов, корректный URL-encoding `ref` в роутинге.
-  - [ ] Catalog UI: селектор секций Snap + виртуализация длинных списков.
-  - [ ] Jobs: лучшее отображение прогресса + tail логов, retry/reconnect.
+  - [-] Обработка ошибок/стейтов (done), корректный URL-encoding `ref` в роутинге (todo).
+  - [-] Catalog UI: селектор секций Snap + пагинация длинных списков.
+  - [x] Jobs: лучшее отображение прогресса + tail логов, retry/reconnect.
 
 ## Следующие шаги (приоритет)
 
@@ -104,3 +105,10 @@
    - [ ] Integration best-effort: docker для apt read-only
 6. [ ] Prod: раздача `frontend/dist` из `omnipkgd` (static/embedded).
 7. [ ] Документация: dev-setup + troubleshooting + pkexec/polkit.
+8. [ ] UI/UX улучшения:
+   - [x] Унификация визуального стиля и замена inline-стилей на общие компоненты/классы.
+   - [x] Явные состояния загрузки/пустые списки (skeletons, empty states).
+   - [x] Пагинация для Search/Installed/Catalog.
+   - [x] Улучшенные ошибки и retry (баннеры, последняя успешная выдача).
+   - [x] Jobs UX: компактные карточки, auto-collapse success, полный лог.
+   - [x] Package detail: tabs + Copy ref + size/channels.
