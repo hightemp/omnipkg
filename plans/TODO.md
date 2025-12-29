@@ -103,7 +103,7 @@
 5. [ ] Тесты:
    - [ ] Unit: apt parser fixtures, flatpak parser fixtures, snapd mock responses
    - [ ] Integration best-effort: docker для apt read-only
-6. [ ] Prod: раздача `frontend/dist` из `omnipkgd` (static/embedded).
+6. [x] Prod: раздача `frontend/dist` из `omnipkgd` (static/embedded).
 7. [ ] Документация: dev-setup + troubleshooting + pkexec/polkit.
 8. [ ] UI/UX улучшения:
    - [x] Унификация визуального стиля и замена inline-стилей на общие компоненты/классы.

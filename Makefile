@@ -8,7 +8,7 @@ dev-backend:
 dev-frontend:
 	cd frontend && npm run dev
 
-build-backend:
+build-backend: build-frontend
 	cd backend && go build -o ../dist/omnipkgd ./cmd/omnipkgd
 
 build-helper:
@@ -17,7 +17,7 @@ build-helper:
 build-frontend:
 	cd frontend && npm run build
 
-build: build-backend build-helper build-frontend
+build: build-backend build-helper
 
 test:
 	cd backend && go test ./...
