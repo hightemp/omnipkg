@@ -2,10 +2,10 @@
 
 Local package manager UI that unifies APT, Snap, and Flatpak behind a single API. The stack is a Go daemon (`omnipkgd`) plus a Vue 3 SPA. For privileged operations (install/remove/update), the daemon runs a small helper via `pkexec` with a strict allowlist.
 
-Docs:
-- Architecture: `docs/architecture.md`
-- API contract: `docs/api.md`
-- Implementation plan: `plans/implementation-plan.md`
+![](screenshots/2025-12-29_14-41.png)
+
+![](screenshots/2025-12-29_14-41_1.png)
+
 
 ## Requirements
 
