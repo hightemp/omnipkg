@@ -140,7 +140,8 @@ async function copyRef() {
       <div class="tab-card" v-if="activeTab === 'overview'">
         <div class="meta-grid mb-3">
           <div>Available: <code>{{ pkg.versionAvailable ?? '' }}</code></div>
-          <div>Installed: <code>{{ pkg.versionInstalled ?? '' }}</code></div>
+          <div v-if="pkg.versionInstalled">Installed: <code>{{ pkg.versionInstalled }}</code></div>
+          <div v-else>Installed: <span class="text-muted">not installed</span></div>
           <div v-if="sizeLabel">Size: <code>{{ sizeLabel }}</code></div>
           <div v-if="channelLabel">Channel: <code>{{ channelLabel }}</code></div>
           <div v-if="pkg.publisher">Publisher: <code>{{ pkg.publisher }}</code></div>

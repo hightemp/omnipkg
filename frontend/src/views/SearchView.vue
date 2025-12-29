@@ -96,6 +96,11 @@ const hasResults = computed(() => st.items.length > 0)
       </div>
     </div>
 
+    <div v-if="!hasQuery && !st.loading && !hasResults" class="empty-state">
+      <strong>Enter a search query to begin.</strong>
+      <div class="text-muted">Try a package name or keyword.</div>
+    </div>
+
     <div v-if="hasQuery && !st.loading && !hasResults" class="empty-state">
       <strong>No results.</strong>
       <div class="text-muted">Try a different query or expand the sources.</div>
@@ -110,8 +115,8 @@ const hasResults = computed(() => st.items.length > 0)
           </RouterLink>
           <span class="source-pill">{{ p.source }}</span>
           <span v-if="p.installed" class="status-pill">installed</span>
-          <span class="text-muted small">avail: <code>{{ p.versionAvailable ?? '' }}</code></span>
-          <span class="text-muted small">inst: <code>{{ p.versionInstalled ?? '' }}</code></span>
+          <span v-if="p.versionAvailable" class="text-muted small">avail: <code>{{ p.versionAvailable }}</code></span>
+          <span v-if="p.versionInstalled" class="text-muted small">inst: <code>{{ p.versionInstalled }}</code></span>
         </div>
         <div class="text-muted mt-1">{{ p.summary }}</div>
       </div>

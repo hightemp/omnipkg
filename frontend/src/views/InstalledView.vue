@@ -106,7 +106,7 @@ const hasQuery = computed(() => st.q.trim().length > 0)
             <strong>{{ p.name }}</strong>
           </RouterLink>
           <span class="source-pill">{{ p.source }}</span>
-          <span class="text-muted small">inst: <code>{{ p.versionInstalled ?? '' }}</code></span>
+          <span v-if="p.versionInstalled" class="text-muted small">inst: <code>{{ p.versionInstalled }}</code></span>
         </div>
         <div v-if="p.summary" class="text-muted mt-1">{{ p.summary }}</div>
       </div>
