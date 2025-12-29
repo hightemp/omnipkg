@@ -22,7 +22,7 @@ onMounted(async () => {
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
     <div class="section-card">
-      <div class="text-muted mb-2">Основные экраны:</div>
+      <div class="text-muted mb-2">Primary screens:</div>
       <div class="d-flex flex-wrap gap-2">
         <RouterLink class="btn btn-outline-primary" to="/search">Search</RouterLink>
         <RouterLink class="btn btn-outline-primary" to="/installed">Installed</RouterLink>

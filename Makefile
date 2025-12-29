@@ -17,7 +17,7 @@ build-helper:
 build-frontend:
 	cd frontend && npm run build
 
-build: build-backend build-helper
+build: build-backend build-helper build-frontend
 
 test:
 	cd backend && go test ./...
