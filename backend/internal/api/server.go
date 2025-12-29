@@ -103,4 +103,5 @@ func (s *Server) routes() {
 
 	s.registerJobsRoutes()
 	s.registerPackageRoutes()
+	s.registerRepoRoutes()
 }

@@ -3,7 +3,7 @@
 OMNIPKGD_ADDR ?= 127.0.0.1:9761
 
 dev-backend:
-	cd backend && OMNIPKGD_ADDR=$(OMNIPKGD_ADDR) OMNIPKGD_DEV_CORS=1 go run ./cmd/omnipkgd
+	cd backend && OMNIPKGD_HELPER_PATH=/usr/local/bin/omnipkg-helper OMNIPKGD_USE_PKEXEC=1 OMNIPKGD_ADDR=$(OMNIPKGD_ADDR) OMNIPKGD_DEV_CORS=1 go run ./cmd/omnipkgd
 
 dev-frontend:
 	cd frontend && npm run dev

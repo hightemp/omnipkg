@@ -44,6 +44,21 @@ flowchart LR
 
 `GET /api/v1/sources` возвращает `available: true|false` и диагностическую информацию (например, версии, ошибка подключения).
 
+## Репозитории и источники пакетов
+
+Где редактируются источники для каждого менеджера:
+
+* **APT**:
+  * Основной файл: `/etc/apt/sources.list`
+  * Дополнительные списки: `/etc/apt/sources.list.d/*.list`
+  * После изменений обычно требуется `sudo apt-get update`.
+* **Flatpak**:
+  * Источники задаются через remotes: `flatpak remotes`, `flatpak remote-add`, `flatpak remote-modify`, `flatpak remote-delete`.
+  * Для разработки удобно использовать `flathub`, но можно добавить локальный/корпоративный remote.
+* **Snap**:
+  * Стандартно используется централизованный Snap Store; “списка репозиториев” как у APT нет.
+  * Для корпоративных сценариев используются Brand Store/Proxy Store (настройки snapd), см. документацию snapd.
+
 ## Нормализованные DTO
 
 ### Package

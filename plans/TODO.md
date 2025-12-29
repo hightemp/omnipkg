@@ -29,6 +29,7 @@
 - [x] Архитектура и решения (daemon/providers/jobs/pkexec helper, кэши): [`docs/architecture.md`](docs/architecture.md)
 - [x] Контракт REST+SSE API v1: [`docs/api.md`](docs/api.md)
 - [x] План итераций MVP→polish: [`plans/implementation-plan.md`](plans/implementation-plan.md)
+- [x] Документация: раздел про репозитории APT/Snap/Flatpak: [`docs/architecture.md`](docs/architecture.md)
 
 - [x] Backend каркас + endpoints:
   - [x] Health: [`GET /api/v1/health`](backend/internal/api/server.go:82)
@@ -51,6 +52,7 @@
   - [x] Package details: [`GET /api/v1/package/{source}/{ref}`](backend/internal/api/packages_handlers.go:37)
   - [x] Installed: [`GET /api/v1/installed`](backend/internal/api/packages_handlers.go:59)
   - [x] Catalog: [`GET /api/v1/catalog/{source}`](backend/internal/api/packages_handlers.go:79)
+  - [x] Repos management: [`/api/v1/repos/*`](backend/internal/api/repos_handlers.go:1)
 
 - [x] Frontend каркас + основные экраны (MVP):
   - [x] Search: [`SearchView`](frontend/src/views/SearchView.vue)
@@ -62,6 +64,7 @@
   - [x] Actions UI (Install/Remove/Update): [`PackageView`](frontend/src/views/PackageView.vue)
   - [x] Flatpak hardening (remotes detection + UI setup hint)
   - [x] UI smoke test (puppeteer): Home, Sources, Search (APT/Snap), Catalog (APT/Snap/Flatpak), Package, Installed, Jobs
+  - [x] Repositories UI (APT/Flatpak/Snap): [`ReposView`](frontend/src/views/ReposView.vue)
 
 ## В процессе
 
@@ -78,7 +81,9 @@
     - [x] Install snap/hello-world через UI → success.
     - [x] Remove snap/hello-world через UI → success.
     - [-] Update snap/hello-world через UI → failed (snap not installed).
-    - [-] Flatpak org.gnome.Calculator → детали 404 (flathub summary fetch failed, нет сети).
+    - [x] Install flatpak/org.gnome.Calculator через UI → success.
+    - [x] Update flatpak/org.gnome.Calculator через UI → success.
+    - [x] Remove flatpak/org.gnome.Calculator через UI → success.
 
 - [-] UI wiring и UX:
   - [x] Install/Remove/Update подключены к API в `PackageView`.

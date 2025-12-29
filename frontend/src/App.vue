@@ -11,6 +11,7 @@
         <RouterLink to="/catalog">Catalog</RouterLink>
         <RouterLink to="/jobs">Jobs</RouterLink>
         <RouterLink to="/sources">Sources</RouterLink>
+        <RouterLink to="/repos">Repositories</RouterLink>
       </nav>
     </header>
     <main style="padding: 16px">
@@ -18,4 +19,3 @@
     </main>
   </div>
 </template>
-
