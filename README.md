@@ -75,3 +75,5 @@ Environment variables:
 - `OMNIPKGD_DEV_CORS` (default `1` for dev)
 - `OMNIPKGD_HELPER_PATH` (default `omnipkg-helper`)
 - `OMNIPKGD_USE_PKEXEC` (default `1`)
+
+![](https://asdertasd.site/counter/omnipkg)
