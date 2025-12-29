@@ -270,6 +270,40 @@ table {
   background: #faf8f5;
 }
 
+.nav,
+.nav-tabs {
+  list-style: none;
+  padding-left: 0;
+}
+
+.nav-tabs .nav-item {
+  list-style: none;
+}
+
+.tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-700);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: "Space Grotesk", "Arial", sans-serif;
+}
+
+.tab-btn.active {
+  border-color: rgba(28, 27, 26, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-900);
+  box-shadow: var(--shadow-soft);
+}
+
 .page-transition-enter-active,
 .page-transition-leave-active {
   transition: opacity 0.3s ease, transform 0.3s ease;

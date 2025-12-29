@@ -129,17 +129,13 @@ async function copyRef() {
 
       <div class="text-muted">{{ pkg.summary }}</div>
 
-      <ul class="nav nav-tabs">
-        <li class="nav-item">
-          <button class="nav-link" :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">Overview</button>
-        </li>
-        <li class="nav-item" v-if="channelRows.length > 0">
-          <button class="nav-link" :class="{ active: activeTab === 'channels' }" @click="activeTab = 'channels'">Channels</button>
-        </li>
-        <li class="nav-item">
-          <button class="nav-link" :class="{ active: activeTab === 'metadata' }" @click="activeTab = 'metadata'">Metadata</button>
-        </li>
-      </ul>
+      <div class="tab-row">
+        <button class="tab-btn" :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">Overview</button>
+        <button v-if="channelRows.length > 0" class="tab-btn" :class="{ active: activeTab === 'channels' }" @click="activeTab = 'channels'">
+          Channels
+        </button>
+        <button class="tab-btn" :class="{ active: activeTab === 'metadata' }" @click="activeTab = 'metadata'">Metadata</button>
+      </div>
 
       <div class="tab-card" v-if="activeTab === 'overview'">
         <div class="meta-grid mb-3">
